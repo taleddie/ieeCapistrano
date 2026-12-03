@@ -701,3 +701,115 @@ a {
         scroll-behavior: auto !important;
     }
 }
+
+/* foto em tela cheia */
+.slide.atual .polaroid {
+    cursor: zoom-in;
+}
+
+body.lb-aberto {
+    overflow: hidden;
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 56px 16px 24px;
+    background: rgba(10, 10, 8, .92);
+    animation: lb-entrada .25s var(--suave);
+}
+
+.lightbox[hidden] {
+    display: none;
+}
+
+@keyframes lb-entrada {
+    from { opacity: 0; }
+}
+
+.lb-figura {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    max-width: 100%;
+    color: #fff;
+}
+
+.lb-img {
+    max-width: min(94vw, 1100px);
+    max-height: calc(100vh - 170px);
+    object-fit: contain;
+    border-radius: 4px;
+    background: #222;
+}
+
+.lb-legenda {
+    font-family: var(--fonte-titulo);
+    font-style: italic;
+    font-size: 1.05rem;
+    text-align: center;
+}
+
+.lb-legenda:empty {
+    display: none;
+}
+
+.lb-contador {
+    font-size: .85rem;
+    opacity: .75;
+}
+
+.lb-botao {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .92);
+    color: #000;
+    cursor: pointer;
+    transition: scale .25s var(--suave), opacity .25s;
+}
+
+.lb-botao:hover:not(:disabled) {
+    scale: 1.1;
+}
+
+.lb-botao:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+.lb-botao:focus-visible {
+    outline: 3px solid var(--laranja);
+    outline-offset: 3px;
+}
+
+.lb-fechar {
+    top: 12px;
+    right: 12px;
+}
+
+.lb-anterior,
+.lb-proximo {
+    top: 50%;
+    translate: 0 -50%;
+}
+
+.lb-anterior { left: 10px; }
+.lb-proximo  { right: 10px; }
+
+@media (max-width: 719px) {
+    /* no celular as setas ficam embaixo p não cobrir a foto */
+    .lb-anterior,
+    .lb-proximo {
+        top: auto;
+        bottom: 14px;
+        translate: none;
+    }
+}

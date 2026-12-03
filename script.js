@@ -88,10 +88,19 @@
         var slides = [];
         var atual = 0;
 
-        fotos.forEach(function (foto) {
+            fotos.forEach(function (foto) {
             var slide = criarSlide(foto, aoFalhar);
+            slide.foto = foto;
             slides.push(slide);
             trilho.appendChild(slide);
+
+            // clicar na foto do centro abre em tela cheia; nas outras, só traz pro centro
+            slide.addEventListener("click", function () {
+                var i = slides.indexOf(slide);
+                if (i !== atual) { ir(i); return; }
+                if (slide.classList.contains("sem-arquivo")) return;
+                abrirFoto(slides.map(function (s) { return s.foto; }), i, ir);
+            });
         });
 
         galeria.appendChild(trilho);
@@ -169,6 +178,114 @@
         atualizar();
 
         return galeria;
+    }
+
+    /* foto em tela cheia */
+    var lb = null;
+
+    function montarLightbox() {
+        var el = criar("div", "lightbox");
+        el.hidden = true;
+        el.setAttribute("role", "dialog");
+        el.setAttribute("aria-modal", "true");
+        el.setAttribute("aria-label", "Foto em tela cheia");
+
+        var fechar = criar("button", "lb-botao lb-fechar");
+        fechar.type = "button";
+        fechar.setAttribute("aria-label", "Fechar");
+        fechar.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+
+        var anterior = criar("button", "lb-botao lb-anterior");
+        anterior.type = "button";
+        anterior.setAttribute("aria-label", "Foto anterior");
+        anterior.innerHTML = SETA_ANTERIOR;
+
+        var proximo = criar("button", "lb-botao lb-proximo");
+        proximo.type = "button";
+        proximo.setAttribute("aria-label", "Próxima foto");
+        proximo.innerHTML = SETA_PROXIMA;
+
+        var figura = criar("figure", "lb-figura");
+        var img = document.createElement("img");
+        img.className = "lb-img";
+        var legenda = criar("figcaption", "lb-legenda");
+        var contador = criar("p", "lb-contador");
+        contador.setAttribute("aria-live", "polite");
+        figura.appendChild(img);
+        figura.appendChild(legenda);
+        figura.appendChild(contador);
+
+        el.appendChild(fechar);
+        el.appendChild(anterior);
+        el.appendChild(figura);
+        el.appendChild(proximo);
+        document.body.appendChild(el);
+
+        lb = { el: el, img: img, legenda: legenda, contador: contador,
+               fechar: fechar, anterior: anterior, proximo: proximo,
+               lista: [], i: 0, aoMudar: null, quemAbriu: null };
+
+        fechar.addEventListener("click", fecharFoto);
+        anterior.addEventListener("click", function () { irFoto(lb.i - 1); });
+        proximo.addEventListener("click", function () { irFoto(lb.i + 1); });
+        // clicar no fundo escuro fecha
+        el.addEventListener("click", function (e) { if (e.target === el || e.target === figura) fecharFoto(); });
+
+        // deslizar o dedo p trocar de foto
+        var x0 = null;
+        el.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+        el.addEventListener("touchend", function (e) {
+            if (x0 === null) return;
+            var dx = e.changedTouches[0].clientX - x0;
+            x0 = null;
+            if (Math.abs(dx) > 50) irFoto(lb.i + (dx < 0 ? 1 : -1));
+        });
+
+        // teclado (captura antes do Esc que fecha o card)
+        document.addEventListener("keydown", function (e) {
+            if (el.hidden) return;
+            if (e.key === "Escape") { e.stopPropagation(); fecharFoto(); }
+            else if (e.key === "ArrowRight") { e.preventDefault(); irFoto(lb.i + 1); }
+            else if (e.key === "ArrowLeft") { e.preventDefault(); irFoto(lb.i - 1); }
+            else if (e.key === "Tab") {
+                var bt = [fechar, anterior, proximo].filter(function (b) { return !b.disabled; });
+                var pos = bt.indexOf(document.activeElement);
+                e.preventDefault();
+                bt[(pos + (e.shiftKey ? -1 : 1) + bt.length) % bt.length].focus();
+            }
+        }, true);
+    }
+
+    function irFoto(i) {
+        if (i < 0 || i >= lb.lista.length) return;
+        var f = lb.lista[i];
+        lb.i = i;
+        lb.img.src = f.src;
+        lb.img.alt = f.alt;
+        lb.legenda.textContent = (f.legenda || "").trim();
+        lb.contador.textContent = (i + 1) + " / " + lb.lista.length;
+        lb.anterior.disabled = i === 0;
+        lb.proximo.disabled = i === lb.lista.length - 1;
+        if (lb.aoMudar) lb.aoMudar(i); // deixa o carrossel no mesmo lugar
+    }
+
+    function abrirFoto(lista, i, aoMudar) {
+        if (!lb) montarLightbox();
+        lb.lista = lista;
+        lb.aoMudar = aoMudar;
+        lb.quemAbriu = document.activeElement;
+        lb.el.hidden = false;
+        document.body.classList.add("lb-aberto");
+        irFoto(i);
+        lb.fechar.focus();
+    }
+
+    function fecharFoto() {
+        if (!lb || lb.el.hidden) return;
+        lb.el.hidden = true;
+        lb.img.removeAttribute("src");
+        document.body.classList.remove("lb-aberto");
+        if (lb.quemAbriu && lb.quemAbriu.focus) lb.quemAbriu.focus();
     }
 
     /* foto polaroide */
