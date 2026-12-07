@@ -86,12 +86,16 @@ const EVENTOS = [
             { arquivo: "foto-12.jpg", legenda: " ", orientacao: "vertical" },
             { arquivo: "foto-13.jpg", legenda: " ", orientacao: "vertical" },
             { arquivo: "foto-14.jpeg", legenda: " ", orientacao: "horizontal" },
-            { arquivo: "foto-15.jpeg", legenda: " ", orientacao: "vertical" }
+            { arquivo: "foto-15.jpeg", legenda: " ", orientacao: "vertical" },
+            { arquivo: "foto-16.jpg", legenda: " ", orientacao: "horizontal" },
+            { arquivo: "foto-17.jpg", legenda: " ", orientacao: "horizontal" },
+            { arquivo: "foto-18.jpg", legenda: " ", orientacao: "horizontal" }
+            
         ]
     },
     {
         pasta: "evento-02",
-        titulo: "Eventos Esportivos e Competições",
+        titulo: "Eventos e Amistosos",
         data: "",
         frase: "",
         cor: "branco",
@@ -128,16 +132,25 @@ const EVENTOS = [
     },
     {
         pasta: "evento-07",
-        titulo: "Etapa Final",
+        titulo: "Etapa Local",
         data: "2024",
         frase: "",
         cor: "branco",
         tamanho: "medio",
-        fotos: numeradas(6)   // <- AQUI: fotos em img/evento-09/
+        fotos: [
+            { arquivo: "foto-01.jpg", legenda: " ", orientacao: "horizontal" },
+            { arquivo: "foto-02.jpg", legenda: " ", orientacao: "vertical" },
+            { arquivo: "foto-03.jpg", legenda: " ", orientacao: "horizontal" },
+            { arquivo: "foto-04.jpg", legenda: " ", orientacao: "horizontal" },
+            { arquivo: "foto-05.jpg", legenda: " ", orientacao: "horizontal" },
+            { arquivo: "foto-06.jpg", legenda: " ", orientacao: "vertical" },
+            { arquivo: "foto-07.jpg", legenda: " ", orientacao: "vertical" },
+            { arquivo: "foto-08.jpg", legenda: " ", orientacao: "vertical" }
+        ]
     },
     {
         pasta: "evento-08",
-        titulo: "Etapa Local",
+        titulo: "Etapa Regional",
         data: "2024",
         frase: "",
         cor: "azul",
@@ -146,7 +159,7 @@ const EVENTOS = [
     },
     {
         pasta: "evento-09",
-        titulo: "Etapa Regional",
+        titulo: "Etapa Final",
         data: "2024",
         frase: "",
         cor: "lima",
@@ -161,16 +174,17 @@ const EVENTOS = [
         cor: "verde",
         tamanho: "medio",
         fotos: [
-            { arquivo: "foto-01.jpg", legenda: " ", orientacao: "vertical" },
+            { arquivo: "foto-01.jpg", legenda: " ", orientacao: "horizontal" },
             { arquivo: "foto-02.jpg", legenda: " ", orientacao: "vertical" },
             { arquivo: "foto-03.jpg", legenda: " ", orientacao: "vertical" },
-            { arquivo: "foto-04.jpg", legenda: " ", orientacao: "horizontal" },
-            { arquivo: "foto-05.jpg", legenda: " ", orientacao: "vertical" },
-            { arquivo: "foto-06.jpg", legenda: " ", orientacao: "horizontal" },
-            { arquivo: "foto-07.jpg", legenda: " ", orientacao: "vertical" },
+            { arquivo: "foto-04.jpg", legenda: " ", orientacao: "vertical" },
+            { arquivo: "foto-05.jpg", legenda: " ", orientacao: "horizontal" },
+            { arquivo: "foto-06.jpg", legenda: " ", orientacao: "vertical" },
+            { arquivo: "foto-07.jpg", legenda: " ", orientacao: "horizontal" },
             { arquivo: "foto-08.jpg", legenda: " ", orientacao: "vertical" },
             { arquivo: "foto-09.jpg", legenda: " ", orientacao: "vertical" },
-            { arquivo: "foto-10.jpg", legenda: " ", orientacao: "vertical" }
+            { arquivo: "foto-10.jpg", legenda: " ", orientacao: "vertical" },
+            { arquivo: "foto-11.jpg", legenda: " ", orientacao: "vertical" }
         ]
     },
     {

@@ -813,3 +813,115 @@ body.lb-aberto {
         translate: none;
     }
 }
+
+/* estatuto (página estatuto.html) + botão na home */
+.botao-estatuto {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: var(--preto);
+    color: var(--branco);
+    font-weight: 700;
+    transition: transform .3s var(--suave);
+    animation: entrar .9s var(--suave) .4s both;
+}
+
+.botao-estatuto:hover {
+    transform: translateY(-2px) scale(1.03);
+}
+
+.botao-estatuto:focus-visible,
+.voltar:focus-visible {
+    outline-color: var(--laranja);
+}
+
+.topo--duas {
+    justify-content: space-between;
+    align-items: center;
+}
+
+.voltar {
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    font-weight: 700;
+    transition: background .3s, transform .3s var(--suave);
+}
+
+.voltar:hover {
+    background: var(--branco);
+    transform: translateX(-2px);
+}
+
+.hero--estatuto {
+    padding-bottom: clamp(20px, 4vw, 40px);
+}
+
+.hero-memorial--estatuto {
+    font-size: clamp(3.4rem, 12vw, 7rem);
+}
+
+.estatuto {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 40px);
+}
+
+.estatuto-lista {
+    list-style: none;
+    counter-reset: artigo;
+    display: grid;
+    gap: 14px;
+}
+
+.estatuto-lista li {
+    counter-increment: artigo;
+    position: relative;
+    padding: 20px 22px 20px 78px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .78);
+    box-shadow: 0 10px 22px -14px rgba(0, 0, 0, .35);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    animation: entrar .8s var(--suave) both;
+}
+
+.estatuto-lista li::before {
+    content: counter(artigo);
+    position: absolute;
+    left: 18px;
+    top: 10px;
+    width: 46px;
+    text-align: center;
+    font-family: var(--fonte-titulo);
+    font-style: italic;
+    font-size: 2.6rem;
+    line-height: 1.2;
+    color: var(--laranja);
+}
+
+.estatuto-lista li:nth-child(2) { animation-delay: .06s; }
+.estatuto-lista li:nth-child(3) { animation-delay: .12s; }
+.estatuto-lista li:nth-child(4) { animation-delay: .18s; }
+.estatuto-lista li:nth-child(5) { animation-delay: .24s; }
+.estatuto-lista li:nth-child(6) { animation-delay: .30s; }
+.estatuto-lista li:nth-child(7) { animation-delay: .36s; }
+
+@media (max-width: 480px) {
+    .estatuto-lista li {
+        padding: 18px 16px 18px 58px;
+        font-size: 1rem;
+    }
+
+    .estatuto-lista li::before {
+        left: 8px;
+        top: 12px;
+        width: 40px;
+        font-size: 2.2rem;
+    }
+}
