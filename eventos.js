@@ -74,11 +74,11 @@ const EVENTOS = [
         fotos: [
             { arquivo: "foto-01.jpg", legenda: " ", orientacao: "horizontal" },
             { arquivo: "foto-02.jpg", legenda: " ", orientacao: "vertical" },
-            { arquivo: "foto-03.png", legenda: " ", orientacao: "vertical" },
+            { arquivo: "foto-03.PNG", legenda: " ", orientacao: "vertical" },
             { arquivo: "foto-04.jpg", orientacao: "vertical" },
             { arquivo: "foto-05.jpg", legenda: " ", orientacao: "horizontal" },
             { arquivo: "foto-06.jpg", legenda: " ", orientacao: "horizontal", foco: "50% 80%" },
-            { arquivo: "foto-07.jpg", legenda: " ", orientacao: "vertical" },
+            { arquivo: "foto-07.JPG", legenda: " ", orientacao: "vertical" },
             { arquivo: "foto-08.png", legenda: " ", orientacao: "vertical" },
             { arquivo: "foto-09.jpg", legenda: " ", orientacao: "vertical" },
             { arquivo: "foto-10.jpg", legenda: " ", orientacao: "vertical" },
@@ -155,7 +155,16 @@ const EVENTOS = [
         frase: "",
         cor: "azul",
         tamanho: "medio",
-        fotos: numeradas(6)   // <- AQUI: fotos em img/evento-05/
+        fotos: [
+            { arquivo: "foto-01.jpg", legenda: " ", orientacao: "horizontal" },
+            { arquivo: "foto-02.jpg", legenda: " ", orientacao: "horizontal" },
+            { arquivo: "foto-03.jpg", legenda: " ", orientacao: "horizontal" },
+            { arquivo: "foto-04.jpg", legenda: " ", orientacao: "vertical" },
+            { arquivo: "foto-05.jpg", legenda: " ", orientacao: "vertical" },
+            { arquivo: "foto-06.jpg", legenda: " ", orientacao: "horizontal" },
+            { arquivo: "foto-07.jpg", legenda: " ", orientacao: "horizontal" },
+            { arquivo: "foto-08.jpg", legenda: " ", orientacao: "vertical" }
+        ]
     },
     {
         pasta: "evento-09",
@@ -164,7 +173,13 @@ const EVENTOS = [
         frase: "",
         cor: "lima",
         tamanho: "medio",
-        fotos: numeradas(6)   // <- AQUI: fotos em img/evento-06/
+        fotos: [
+            { arquivo: "foto-01.jpg", legenda: " ", orientacao: "horizontal" },
+            { arquivo: "foto-02.jpg", legenda: " ", orientacao: "horizontal" },
+            { arquivo: "foto-03.jpg", legenda: " ", orientacao: "vertical" },
+            { arquivo: "foto-04.jpg", legenda: " ", orientacao: "horizontal" },
+            { arquivo: "foto-05.jpg", legenda: " ", orientacao: "horizontal" }
+        ]
     },
     {
         pasta: "evento-10",
